@@ -1,14 +1,15 @@
 services:
-  docker-registry:
-    image: registry:3.1.2
-    restart: always
+  ollama:
+    image: ollama/ollama:0.40.21
     container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
     ports:
-      - ${PANEL_APP_PORT_HTTP}:5000
+      - ${PANEL_APP_PORT_HTTP}:11434
     networks:
       - 1panel-network
+    tty: true
     volumes:
-      - ./data:/var/lib/registry
+      - ./data:/root/.ollama
     labels:
       createdBy: "Apps"
 networks:
